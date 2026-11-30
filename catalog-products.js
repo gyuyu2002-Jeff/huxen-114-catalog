@@ -3056,5 +3056,3 @@ const PRODUCT_CATALOG = {
     "origin": "印尼"
   }
 };
-
-const FEATURED_MODELS = ["EPSON AL-M220DN","brother HL-L2460DW","HP LaserJet Pro MFP 3103fdn","brother MFC-L3760CDW","Xerox C300","EPSON WF-C5890","虹光AVISION FB5100","EPSON DS-32000","RICOH IM C2510","RICOH IM 3500"];

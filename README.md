@@ -1,4 +1,4 @@
-# 臺灣銀行採購部 114年度共同供應契約型錄 · 互盛 HUXEN
+# 臺灣銀行採購部 共同供應契約型錄（115 年 12 月版） · 互盛 HUXEN
 
 線上互動型錄體驗網址：
 👉 **https://gyuyu2002-jeff.github.io/huxen-114-catalog/**

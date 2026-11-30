@@ -27,7 +27,6 @@
     html.mode-dm .view-mode-dm { display: block !important; }
     html.mode-dm .view-mode-single { display: none !important; }
     html.mode-dm .footer { display: none !important; }
-    html.mode-dm .quick-guide-bar { display: none !important; }
     html.mode-dm .main-viewport { bottom: 0 !important; }
 
     html.mode-single .view-mode-dm { display: none !important; }
@@ -38,7 +37,6 @@
     html:not(.mode-single) .view-mode-dm { display: block !important; }
     html:not(.mode-single) .view-mode-single { display: none !important; }
         html:not(.mode-single) .footer { display: none !important; }
-    html:not(.mode-single) .quick-guide-bar { display: none !important; }
 
     :root {
       --huxen-blue: #005bac;
@@ -580,45 +578,6 @@
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
     }
 
-    .guide-download-link {
-      color: #34d399 !important;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.38);
-      border-radius: 12px;
-      font-size: 12px;
-      transition: all 0.2s;
-    }
-    .guide-download-link:hover {
-      background: rgba(16, 185, 129, 0.35);
-      color: #ffffff !important;
-      border-color: #34d399;
-    }
-
-    .guide-modal-dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #005bac 0%, #0284c7 100%);
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 12.5px;
-      padding: 7px 14px;
-      border-radius: 6px;
-      border: 1px solid #38bdf8;
-      text-decoration: none;
-      transition: all 0.2s;
-      box-shadow: 0 2px 6px rgba(0, 91, 172, 0.3);
-    }
-    .guide-modal-dl-btn:hover {
-      background: linear-gradient(135deg, #004b8e 0%, #0369a1 100%);
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.45);
-    }
-
     .nav-btn {
       height: 32px;
       padding: 0 10px;
@@ -641,51 +600,6 @@
       cursor: not-allowed;
     }
     .nav-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
-
-    /* ---------------- Prominent Quick Guide Banner (醒目操作說明列) ---------------- */
-    .quick-guide-bar {
-      position: fixed;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(10, 31, 61, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      border-radius: 28px;
-      padding: 6px 20px;
-      color: #e2e8f0;
-      font-size: 12.5px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      z-index: 92;
-      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.32);
-      white-space: nowrap;
-      transition: opacity 0.3s;
-    }
-    .guide-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .guide-item strong {
-      color: #38bdf8;
-      font-weight: 600;
-    }
-    .guide-badge {
-      background: #005bac;
-      color: #fff;
-      font-size: 10px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-weight: 700;
-    }
-    .guide-sep {
-      width: 1px;
-      height: 14px;
-      background: rgba(255, 255, 255, 0.2);
-    }
 
     /* ---------------- Main Viewport ---------------- */
     .main-viewport {
@@ -1580,247 +1494,95 @@
       pointer-events: auto;
     }
 
-    /* Operation Guide Modal (進入網站操作說明指引) */
-    .guide-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 31, 61, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .guide-modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
     .guide-modal {
-      background: #ffffff;
-      width: 100%;
-      max-width: 650px;
-      max-height: 90vh;
-      border-radius: 16px;
-      box-shadow: 0 24px 64px rgba(10, 31, 61, 0.45);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transform: scale(0.92) translateY(14px);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-    .guide-modal-backdrop.open .guide-modal {
-      transform: scale(1) translateY(0);
-    }
-    .guide-modal-header {
-      background: linear-gradient(135deg, #0a1f3d 0%, #102a54 100%);
-      color: #ffffff;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 2px solid rgba(56, 189, 248, 0.35);
-    }
-    .guide-modal-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .guide-modal-badge {
-      background: #005bac;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.5px;
-      box-shadow: 0 2px 6px rgba(0, 91, 172, 0.35);
-    }
-    .guide-modal-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #ffffff;
-      margin: 0;
-      letter-spacing: 0.5px;
-    }
-    .guide-modal-close {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      line-height: 1;
-    }
-    .guide-modal-close:hover {
-      background: rgba(255, 255, 255, 0.25);
-      transform: scale(1.08);
-    }
-    .guide-modal-body {
-      padding: 18px 20px;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: #f8fafc;
-    }
-    .guide-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .guide-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px 14px 14px 14px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-      transition: transform 0.18s, border-color 0.18s;
-    }
-    .guide-card:hover {
-      border-color: #38bdf8;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.1);
-    }
-    .guide-card.full-width {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
-      border-color: #bae6fd;
-    }
-    .guide-card-icon {
-      font-size: 22px;
-      flex-shrink: 0;
-      line-height: 1.2;
-      background: #eef6ff;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #dbeafe;
-    }
-    .guide-card-content {
-      flex: 1;
-    }
-    .guide-card-content h3 {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-    .guide-card-content p {
-      font-size: 12px;
-      line-height: 1.55;
-      color: #475569;
-      margin-bottom: 4px;
-    }
-    .guide-card-content p:last-child {
-      margin-bottom: 0;
-    }
-    .guide-card-content code {
-      background: #e2e8f0;
-      color: #0284c7;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-family: inherit;
-      font-weight: 600;
-    }
-    .guide-card-content strong {
-      color: #0f172a;
-    }
-    .guide-modal-footer {
-      padding: 14px 20px;
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .guide-dont-show {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12.5px;
-      color: #64748b;
-      cursor: pointer;
-      user-select: none;
-    }
-    .guide-dont-show input {
-      cursor: pointer;
-      width: 16px;
-      height: 16px;
-      accent-color: #005bac;
-    }
-    .guide-confirm-btn {
-      background: linear-gradient(135deg, #005bac 0%, #0284c7 100%);
-      color: #ffffff;
-      border: none;
-      padding: 10px 22px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 91, 172, 0.35);
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-    .guide-confirm-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(0, 91, 172, 0.45);
-      filter: brightness(1.06);
-    }
-    .guide-confirm-btn:active {
-      transform: translateY(0);
+      box-sizing: border-box;
+      inline-size: min(28rem, calc(100% - 2rem));
+      max-block-size: calc(100% - 2rem);
+      margin: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 18px 52px rgba(10, 31, 61, 0.25);
+      overflow: auto;
     }
 
-    @media (max-width: 640px) {
-      .guide-grid {
-        grid-template-columns: 1fr;
-      }
-      .guide-modal {
-        max-height: 86vh;
-        border-radius: 14px;
-      }
-      .guide-modal-header {
-        padding: 14px 16px;
-      }
-      .guide-modal-body {
-        padding: 14px 16px;
-        gap: 10px;
-      }
-      .guide-modal-footer {
-        padding: 12px 16px;
-        flex-direction: column;
-        gap: 10px;
-        align-items: stretch;
-      }
-      .guide-dont-show {
-        justify-content: center;
-      }
-      .guide-confirm-btn {
-        width: 100%;
-        text-align: center;
-        padding: 12px;
-        font-size: 14px;
-      }
+    .guide-modal:modal {
+      overscroll-behavior: contain;
+    }
+
+    .guide-modal::backdrop {
+      background: rgba(10, 31, 61, 0.55);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .guide-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 12px 6px 20px;
+      background: var(--huxen-navy);
+      color: #fff;
+    }
+
+    .guide-modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .guide-modal-header form {
+      margin: 0;
+    }
+
+    .guide-modal-close {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .guide-modal-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .guide-modal-close:focus-visible,
+    #helpGuideBtn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .guide-steps {
+      margin: 0;
+      padding: 4px 20px 10px;
+    }
+
+    .guide-steps > div {
+      padding: 12px 0;
+    }
+
+    .guide-steps > div + div {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .guide-steps dt {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .guide-steps dd {
+      margin: 3px 0 0;
+      color: var(--ink-soft);
+      font-size: 15px;
+      line-height: 1.55;
     }
 
     /* Footer structural containers */
@@ -1830,7 +1592,6 @@
 
     @media (max-width: 1080px) {
       .header-search { max-width: 200px; }
-      .quick-guide-bar { font-size: 11px; padding: 5px 14px; gap: 8px; }
       .footer {
         grid-template-columns: 200px 210px 1fr 200px;
       }
@@ -2008,9 +1769,6 @@
       }
 
       /* Mobile Quick Guide & Zoom Pill & Side buttons: Hide to avoid blocking reading */
-      .quick-guide-bar {
-        display: none !important;
-      }
       .single-zoom-pill {
         display: none !important;
       }
@@ -2698,222 +2456,6 @@
       cursor: grabbing !important;
     }
 
-    /* ---------------- 左側空白區懸浮操作說明卡片 (極簡輕量側邊膠囊模式) ---------------- */
-    html.mode-dm .desktop-guide-card {
-      display: none !important;
-    }
-    html.mode-single .desktop-guide-card {
-      display: flex;
-    }
-
-    .desktop-guide-card {
-      position: fixed;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 44px;
-      background: rgba(10, 31, 61, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      border-radius: 24px;
-      padding: 16px 8px;
-      z-index: 92;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-      transition: width 0.32s cubic-bezier(0.16, 1, 0.3, 1), 
-                  padding 0.32s cubic-bezier(0.16, 1, 0.3, 1), 
-                  background 0.25s ease, 
-                  border-color 0.25s ease,
-                  box-shadow 0.25s ease,
-                  transform 0.25s ease;
-      user-select: none;
-      -webkit-user-select: none;
-      cursor: pointer;
-    }
-
-    .desktop-guide-card .guide-title-icon {
-      font-size: 20px;
-      line-height: 1;
-      display: block;
-      margin: 0 auto;
-      filter: drop-shadow(0 2px 6px rgba(56, 189, 248, 0.5));
-    }
-
-    .desktop-guide-card .guide-collapsed-label {
-      display: block;
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      margin-top: 10px;
-      line-height: 1;
-      opacity: 0.95;
-    }
-
-    .desktop-guide-card .guide-card-header,
-    .desktop-guide-card .guide-card-body {
-      display: none;
-    }
-
-    /* 懸停 (Hover) 或展開 (.expanded) 時流暢開展為完整說明面板 */
-    .desktop-guide-card:hover,
-    .desktop-guide-card.expanded {
-      width: clamp(265px, 19vw, 305px);
-      border-radius: 16px;
-      padding: 16px 18px;
-      gap: 12px;
-      align-items: stretch;
-      cursor: default;
-      background: rgba(10, 31, 61, 0.96);
-      border-color: rgba(56, 189, 248, 0.6);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45), 0 0 25px rgba(56, 189, 248, 0.25);
-    }
-
-    .desktop-guide-card:hover .guide-collapsed-label,
-    .desktop-guide-card.expanded .guide-collapsed-label {
-      display: none !important;
-    }
-
-    .desktop-guide-card:hover .guide-card-header,
-    .desktop-guide-card.expanded .guide-card-header {
-      display: flex;
-    }
-
-    .desktop-guide-card:hover .guide-card-body,
-    .desktop-guide-card.expanded .guide-card-body {
-      display: flex;
-    }
-
-    .guide-card-header {
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .guide-card-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #38bdf8;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-    }
-    .guide-card-toggle {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #94a3b8;
-      cursor: pointer;
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-    .guide-card-toggle:hover {
-      background: rgba(255, 255, 255, 0.2);
-      color: #fff;
-      border-color: rgba(56, 189, 248, 0.4);
-    }
-    .guide-card-toggle svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .guide-card-body {
-      flex-direction: column;
-      gap: 9px;
-    }
-    .guide-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 9px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      transition: all 0.15s ease;
-    }
-    .guide-item:hover {
-      background: rgba(255, 255, 255, 0.10);
-      border-color: rgba(56, 189, 248, 0.25);
-      transform: translateX(2px);
-    }
-    .guide-badge {
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-      line-height: 1.35;
-    }
-    .guide-badge.center {
-      background: rgba(168, 85, 247, 0.22);
-      color: #c084fc;
-      border: 1px solid rgba(168, 85, 247, 0.45);
-    }
-    .guide-badge.drag {
-      background: rgba(34, 197, 94, 0.22);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.45);
-    }
-    .guide-badge.wheel {
-      background: rgba(251, 191, 36, 0.22);
-      color: #fcd34d;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-    }
-    .guide-text {
-      color: #e2e8f0;
-      font-size: 13px;
-      line-height: 1.35;
-      white-space: nowrap;
-    }
-    .guide-text strong {
-      color: #ffffff;
-      font-size: 13.5px;
-      font-weight: 800;
-    }
-    .guide-card-footer {
-      margin-top: 4px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.10);
-      color: #94a3b8;
-      font-size: 12px;
-      text-align: center;
-      line-height: 1.4;
-      font-weight: 500;
-    }
-    .guide-tip-kbd {
-      display: inline-block;
-      padding: 2px 7px;
-      font-size: 11px;
-      font-family: monospace;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.16);
-      color: #38bdf8;
-      border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      margin-right: 4px;
-    }
-
-    @media (max-width: 1200px) {
-      .desktop-guide-card {
-        display: none !important;
-      }
-    }
-
     /* ==========================================================================
        MOBILE RWD & TOUCH FLIPPING SYSTEM
        ========================================================================== */
@@ -3236,7 +2778,6 @@
     /* RWD Media Queries */
     @media (max-width: 1080px) {
       .header-search { max-width: 200px; }
-      .quick-guide-bar { font-size: 11px; padding: 5px 14px; gap: 8px; }
       .footer { grid-template-columns: 200px 210px 1fr 200px; }
       .page-actions .nav-btn span { display: none; }
     }
@@ -3367,11 +2908,35 @@
         white-space: nowrap;
       }
 
-      /* 手機端頂端隱藏次要的下載、分享與說明按鈕，避免擠壓搜尋點選區 */
       #downloadCatalogBtn,
-      #shareBtn,
-      #helpGuideBtn {
+      #shareBtn {
         display: none !important;
+      }
+
+      #helpGuideBtn {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        justify-content: center;
+      }
+
+      #helpGuideBtn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      #helpGuideBtn .help-btn-text {
+        display: none !important;
+      }
+
+      @media (max-width: 350px) {
+        .mode-segmented .seg-icon {
+          display: none;
+        }
+
+        .mode-segmented .seg-btn {
+          padding-inline: 6px;
+        }
       }
 
       .header-actions { display: none; }
@@ -3408,9 +2973,6 @@
       }
       .mobile-bottom-bar {
         display: flex;
-      }
-      .desktop-guide-card {
-        display: none !important;
       }
       .footer {
         display: none !important;
@@ -3499,7 +3061,7 @@
             <span class="text-mobile">分享</span>
           </span>
         </button>
-        <button class="nav-btn" id="helpGuideBtn" title="查看各項操作說明">
+        <button class="nav-btn" id="helpGuideBtn" type="button" aria-label="操作說明" aria-haspopup="dialog" aria-controls="guideModal" title="操作說明">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <span class="help-btn-text">說明</span>
         </button>
@@ -3604,38 +3166,6 @@
 
     <!-- Mode 2: Single Page Mode (單頁超高清大圖閱讀模式，滾輪放大支援到 5x) -->
     <div class="view-mode-single" id="viewModeSingle">
-    <!-- 左側空白區懸浮操作說明卡片 (極簡輕量側邊膠囊模式) -->
-    <div class="desktop-guide-card" id="desktopGuideCard" title="點擊或將滑鼠移至此處查看操作說明">
-      <span class="guide-title-icon">💡</span>
-      <span class="guide-collapsed-label">操作說明</span>
-      <div class="guide-card-header">
-        <div class="guide-card-title">
-          <span class="guide-title-icon" style="filter:none;">💡</span>
-          <span>操作說明</span>
-        </div>
-        <button class="guide-card-toggle" id="guideCardToggle" title="收合說明" aria-label="收合說明">
-          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-      </div>
-      <div class="guide-card-body">
-        <div class="guide-item">
-          <div class="guide-badge center">🔍 放大</div>
-          <div class="guide-text"><strong>點擊型錄頁面</strong> 逐級放大</div>
-        </div>
-        <div class="guide-item">
-          <div class="guide-badge drag">✋ 拖曳</div>
-          <div class="guide-text"><strong>按住滑動</strong> 平移畫面</div>
-        </div>
-        <div class="guide-item">
-          <div class="guide-badge wheel">📜 滾輪</div>
-          <div class="guide-text"><strong>推動滾輪</strong> 上下瀏覽</div>
-        </div>
-        <div class="guide-card-footer">
-          <span class="guide-tip-kbd">Ctrl + 滾輪</span> 自由無段縮放
-        </div>
-      </div>
-    </div>
-
       <!-- Zoom controller pill (最高 5x 500%) -->
       <div class="single-zoom-pill" id="singleZoomPill">
         <button class="pill-btn" id="btnZoomOut" title="縮小 (Ctrl + -)">−</button>
@@ -3749,99 +3279,31 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>📥 下載整本型錄 PDF</span>
       </a>
-      <button id="drawerHelpBtn" style="width:100%;height:34px;border-radius:6px;background:#e0f2fe;border:1px solid #bae6fd;color:#0284c7;font-weight:600;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">❓ 查看各項操作說明</button>
     </div>
   </div>
 
-  <!-- Welcome & Operation Guide Modal (進入網站各項操作說明指引) -->
-  <div class="guide-modal-backdrop" id="guideModalBackdrop">
-    <div class="guide-modal" id="guideModal">
-      <div class="guide-modal-header">
-        <div class="guide-modal-title-group">
-          <span class="guide-modal-badge">互盛 115 年 12 月版</span>
-          <h2 class="guide-modal-title">型錄各項操作指引說明</h2>
-        </div>
-        <button class="guide-modal-close" id="guideModalClose" aria-label="關閉說明">&times;</button>
-      </div>
-
-      <div class="guide-modal-body">
-        <div class="guide-grid">
-          <!-- Card 1: 翻頁操作 -->
-          <div class="guide-card">
-            <div class="guide-card-icon">📖</div>
-            <div class="guide-card-content">
-              <h3>輕鬆翻頁</h3>
-              <p><strong>📱 手機端</strong>：左右水平滑動螢幕即可切換，或點擊底端「上一頁 / 下一頁」。</p>
-              <p><strong>💻 電腦端</strong>：點擊外側箭頭或底部翻頁按鈕，亦可用 Tab 選取按鈕後按 Enter 翻頁。</p>
-            </div>
-          </div>
-
-          <!-- Card 2: 放大檢視 -->
-          <div class="guide-card">
-            <div class="guide-card-icon">🔍</div>
-            <div class="guide-card-content">
-              <h3>極限放大 (高達 5x)</h3>
-              <p><strong>📱 手機端</strong>：<strong>雙擊螢幕（Double Tap）</strong>快速放大局部規格細節，再次雙擊還原。</p>
-              <p><strong>💻 電腦端</strong>：推動<strong>滑鼠滾輪</strong>或點擊「5x 極限」，600 DPI 極致清晰，可按住拖曳平移。</p>
-            </div>
-          </div>
-
-          <!-- Card 3: 閱讀模式切換 -->
-          <div class="guide-card">
-            <div class="guide-card-icon">📄</div>
-            <div class="guide-card-content">
-              <h3>雙模態閱讀體驗</h3>
-              <p><strong>📋 產品圖片</strong>：大字體機種規格、實機彩照、快速查價。</p>
-              <p><strong>📄 逐頁型錄</strong>：57 頁共同供應契約型錄滿版大字閱讀，支援左鍵點擊逐級放大、拖曳平移、滾輪上下瀏覽。</p>
-            </div>
-          </div>
-
-          <!-- Card 4: 目錄索引 & 搜尋 -->
-          <div class="guide-card">
-            <div class="guide-card-icon">📑</div>
-            <div class="guide-card-content">
-              <h3>目錄索引 & 搜尋</h3>
-              <p>點擊頂部<strong>「目錄」</strong>展開所有章節與契約案號；電腦版可透過搜尋框輸入機型（如 IM C3010）或案號快速查詢。</p>
-              <p>點擊左上角互盛標誌或型錄名稱即可返回首頁。</p>
-            </div>
-          </div>
-
-          <!-- Card 6: 一鍵複製專屬連結 (業務採購必備) -->
-          <div class="guide-card">
-            <div class="guide-card-icon">🔗</div>
-            <div class="guide-card-content">
-              <h3>複製專屬分享連結</h3>
-              <p>點擊頂部目錄旁的<strong>「複製連結」</strong>（或目錄清單內每項右側的 🔗 按鈕），會自動複製當前頁面的專屬直連網址。</p>
-              <p>傳送給採購承辦或同仁，點開立即直達該單頁滿版大圖！</p>
-            </div>
-          </div>
-
-          <!-- Card 7: 下載整本型錄 (PDF) -->
-          <div class="guide-card">
-            <div class="guide-card-icon">📥</div>
-            <div class="guide-card-content">
-              <h3>整本型錄下載 (PDF)</h3>
-              <p>點擊頂部或目錄內的<strong>「下載型錄」</strong>按鈕，即可將 115 年 12 月版共同供應契約型錄 PDF直接下載至手機或電腦，便於離線查閱與列印傳閱。</p>
-              <div style="margin-top:10px;">
-                <a href="huxen-114-catalog.pdf?v=11512" download="互盛_臺灣銀行共同供應契約型錄_115年12月版.pdf" class="guide-modal-dl-btn catalog-download-link" id="modalGuideDownloadBtn">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span>立即下載整本型錄 PDF</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="guide-modal-footer">
-        <label class="guide-dont-show">
-          <input type="checkbox" id="dontShowAgainCheck">
-          <span>下次進入時不再主動顯示</span>
-        </label>
-        <button class="guide-confirm-btn" id="guideConfirmBtn">開始瀏覽型錄 🚀</button>
-      </div>
+  <dialog class="guide-modal" id="guideModal" aria-labelledby="guideTitle" closedby="any">
+    <div class="guide-modal-header">
+      <h1 class="guide-modal-title" id="guideTitle">操作說明</h1>
+      <form method="dialog">
+        <button class="guide-modal-close" type="submit" aria-label="關閉說明" autofocus>&times;</button>
+      </form>
     </div>
-  </div>
+    <dl class="guide-steps">
+      <div>
+        <dt>翻頁</dt>
+        <dd>用外側箭頭或底部按鈕。手機也可以在型錄頁面左右滑動。</dd>
+      </div>
+      <div>
+        <dt>放大</dt>
+        <dd>電腦用右上角縮放工具。手機雙點型錄頁面可放大或還原。</dd>
+      </div>
+      <div>
+        <dt>回首頁</dt>
+        <dd>點左上角的互盛標誌或型錄名稱。</dd>
+      </div>
+    </dl>
+  </dialog>
 
   <script src="catalog-products.js?v=11512.2"></script>
   <script>
@@ -4479,44 +3941,20 @@
       });
     }
 
-    /* ---------------- Operation Guide Modal (進入網站各項操作說明指引) ---------------- */
-    const guideModalBackdrop = document.getElementById('guideModalBackdrop');
-    const guideModalClose = document.getElementById('guideModalClose');
-    const guideConfirmBtn = document.getElementById('guideConfirmBtn');
-    const helpGuideBtn = document.getElementById('helpGuideBtn');
-    const drawerHelpBtn = document.getElementById('drawerHelpBtn');
-    const dontShowAgainCheck = document.getElementById('dontShowAgainCheck');
+    const guideModal = document.getElementById('guideModal');
+    document.getElementById('helpGuideBtn').addEventListener('click', () => guideModal.showModal());
 
-    function openGuideModal() {
-      if (guideModalBackdrop) {
-        guideModalBackdrop.classList.add('open');
-      }
-    }
-
-    function closeGuideModal() {
-      if (guideModalBackdrop) {
-        guideModalBackdrop.classList.remove('open');
-      }
-      if (dontShowAgainCheck && dontShowAgainCheck.checked) {
-        try {
-          localStorage.setItem('huxen_guide_dismissed_v2', '1');
-        } catch (e) {}
-      }
-    }
-
-    if (guideModalClose) guideModalClose.onclick = closeGuideModal;
-    if (guideConfirmBtn) guideConfirmBtn.onclick = closeGuideModal;
-    if (guideModalBackdrop) {
-      guideModalBackdrop.onclick = (e) => {
-        if (e.target === guideModalBackdrop) closeGuideModal();
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outsideGuide = event => {
+        const { left, right, top, bottom } = guideModal.getBoundingClientRect();
+        return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
       };
-    }
-    if (helpGuideBtn) helpGuideBtn.onclick = openGuideModal;
-    if (drawerHelpBtn) {
-      drawerHelpBtn.onclick = () => {
-        toggleDrawer(false);
-        openGuideModal();
-      };
+      let pressedOutside = false;
+      guideModal.addEventListener('pointerdown', event => { pressedOutside = outsideGuide(event); });
+      guideModal.addEventListener('pointerup', event => {
+        if (pressedOutside && outsideGuide(event)) guideModal.close();
+        pressedOutside = false;
+      });
     }
 
     /* ---------------- Preload & Init (支援手機自動單頁 + URL 路由直連) ---------------- */
@@ -4578,15 +4016,6 @@
       setTimeout(() => overlay.remove(), 450);
 
 
-      // 網站進入時，主動提供各項操作說明指引
-      try {
-        const dismissed = localStorage.getItem('huxen_guide_dismissed_v2');
-        if (!dismissed) {
-          setTimeout(openGuideModal, 350);
-        }
-      } catch (e) {
-        setTimeout(openGuideModal, 350);
-      }
     }
 
 
@@ -4690,32 +4119,6 @@
       switchViewMode('single');
       setSinglePage(pageNum);
     }
-
-    /* 左側操作說明膠囊卡片：支援點擊展開/收合切換 */
-    const desktopGuideCard = document.getElementById('desktopGuideCard');
-    const guideCardToggle = document.getElementById('guideCardToggle');
-    if (desktopGuideCard) {
-      desktopGuideCard.addEventListener('click', e => {
-        // 如果點擊的是收合按鈕
-        if (e.target.closest('#guideCardToggle')) {
-          e.stopPropagation();
-          desktopGuideCard.classList.remove('expanded');
-          return;
-        }
-        // 如果當前未展開且點在膠囊上，切換展開
-        if (!desktopGuideCard.classList.contains('expanded')) {
-          e.stopPropagation();
-          desktopGuideCard.classList.add('expanded');
-        }
-      });
-    }
-
-    // 點擊頁面其他任意處時，自動收合已展開的側邊卡片
-    document.addEventListener('click', e => {
-      if (desktopGuideCard && !desktopGuideCard.contains(e.target)) {
-        desktopGuideCard.classList.remove('expanded');
-      }
-    });
 
     /* ---------------- 全域即時搜尋系統 (Header Instant Search) ---------------- */
     const searchInput = document.getElementById('searchInput');
@@ -5052,9 +4455,6 @@
 
       const footer = document.querySelector('.footer');
       if (footer) footer.style.display = (mode === 'dm' ? 'none' : 'grid');
-
-      const guideBar = document.getElementById('guideBar');
-      if (guideBar) guideBar.style.display = (mode === 'dm' ? 'none' : 'flex');
 
       // Update mobile bottom bar & floating buttons
       const mobBar = document.getElementById('mobileBottomBar');

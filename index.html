@@ -107,6 +107,8 @@
     .logo-badge {
       display: flex;
       align-items: center;
+      min-width: 44px;
+      min-height: 44px;
       gap: 10px;
       text-decoration: none;
       color: #fff;
@@ -3929,18 +3931,19 @@
       clearTimeout(reRasterTimer);
       reRasterTimer = setTimeout(() => {
         if (!singlePageImg || !singlePageSheet) return;
-        const currentSrc = `pages/page_${String(singlePageIdx).padStart(2, '0')}.webp?v=11512`;
+        const pageAtStart = singlePageIdx;
+        const currentSrc = `pages/page_${String(pageAtStart).padStart(2, '0')}.webp?v=11512`;
         const newImg = document.createElement('img');
         newImg.className = 'single-page-img';
         newImg.id = 'singlePageImg';
-        newImg.alt = '型錄頁面';
+        newImg.alt = singlePageImg.alt;
         newImg.width = 4961;
         newImg.height = 7016;
         newImg.style.aspectRatio = '4961 / 7016';
         newImg.src = currentSrc;
 
         const doSwap = () => {
-          if (singlePageImg && singlePageImg.parentNode === singlePageSheet) {
+          if (pageAtStart === singlePageIdx && singlePageImg && singlePageImg.parentNode === singlePageSheet) {
             const curTop = viewModeSingle.scrollTop;
             const curLeft = viewModeSingle.scrollLeft;
             singlePageSheet.replaceChild(newImg, singlePageImg);
@@ -4156,8 +4159,8 @@
       }
     }
     /* 型錄頁面的拖曳與點擊縮放 */
-    let singlePan = {
-      active: false,
+    const singlePan = {
+      pointerId: null,
       startX: 0,
       startY: 0,
       scrollLeft: 0,
@@ -4166,7 +4169,7 @@
     };
 
     viewModeSingle.addEventListener('pointermove', e => {
-      if (!singlePan.active) return;
+      if (singlePan.pointerId !== e.pointerId) return;
 
       const dx = e.clientX - singlePan.startX;
       const dy = e.clientY - singlePan.startY;
@@ -4178,9 +4181,10 @@
     });
 
     viewModeSingle.addEventListener('pointerdown', e => {
-      if (e.button !== 0 || !singlePageSheet.contains(e.target) || e.target.closest('.catalog-toc-links')) return;
+      if (e.pointerType === 'touch' || !e.isPrimary || e.button !== 0 || singlePan.pointerId !== null) return;
+      if (!singlePageSheet.contains(e.target) || e.target.closest('.catalog-toc-links')) return;
 
-      singlePan.active = true;
+      singlePan.pointerId = e.pointerId;
       singlePan.hasMoved = false;
       singlePan.startTime = performance.now();
       singlePan.startX = e.clientX;
@@ -4193,9 +4197,9 @@
     });
 
     const finishSinglePan = e => {
-      if (!singlePan.active) return;
+      if (singlePan.pointerId !== e.pointerId) return;
       const shouldZoom = e.type === 'pointerup' && !singlePan.hasMoved && performance.now() - singlePan.startTime < 400;
-      singlePan.active = false;
+      singlePan.pointerId = null;
       viewModeSingle.classList.remove('is-dragging');
 
       try {
@@ -4209,25 +4213,58 @@
 
     viewModeSingle.addEventListener('pointerup', finishSinglePan);
     viewModeSingle.addEventListener('pointercancel', finishSinglePan);
+    viewModeSingle.addEventListener('lostpointercapture', finishSinglePan);
 
-    // 手機端雙擊 (Double Tap) 快速局部放大/還原
+    let touchStart = null;
     let lastTapTime = 0;
+
+    singlePageSheet.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1 || e.target.closest('.catalog-toc-links')) {
+        touchStart = null;
+        lastTapTime = 0;
+        return;
+      }
+
+      const touch = e.touches[0];
+      touchStart = { x: touch.clientX, y: touch.clientY, time: performance.now() };
+    }, { passive: true });
+
     singlePageSheet.addEventListener('touchend', e => {
-      if (window.innerWidth > 768 || e.target.closest('.catalog-toc-links')) return;
+      const start = touchStart;
+      touchStart = null;
+      if (!start || e.touches.length || e.changedTouches.length !== 1) return;
+
+      const touch = e.changedTouches[0];
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
       const now = performance.now();
-      const diff = now - lastTapTime;
-      if (diff > 40 && diff < 320) {
+      const zoomed = singlePageSheet.classList.contains('is-zoomed');
+
+      if (Math.hypot(dx, dy) > 12) {
+        lastTapTime = 0;
+        if (!zoomed && now - start.time < 480 && Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          setSinglePage(singlePageIdx + (dx < 0 ? 1 : -1));
+        }
+        return;
+      }
+
+      if (window.innerWidth > 768) return;
+      const tapInterval = now - lastTapTime;
+      if (lastTapTime && tapInterval > 40 && tapInterval < 320) {
+        lastTapTime = 0;
         e.preventDefault();
         singlePageSheet.classList.toggle('is-zoomed');
         forceSingleImageReRaster();
-        if (singlePageSheet.classList.contains('is-zoomed')) {
-          showToast('🔍 已放大檢視 (再次雙擊還原)');
-        } else {
-          showToast('🔍 已還原頁寬');
-        }
+        showToast(zoomed ? '🔍 已還原頁寬' : '🔍 已放大檢視 (再次雙擊還原)');
+        return;
       }
       lastTapTime = now;
-    });
+    }, { passive: false });
+
+    singlePageSheet.addEventListener('touchcancel', () => {
+      touchStart = null;
+      lastTapTime = 0;
+    }, { passive: true });
 
     singlePageSheet.addEventListener('mousemove', e => {
       if (window.innerWidth <= 768) return;
@@ -4405,38 +4442,6 @@
         applyHashRoute();
       }
     });
-
-    /* ---------------- Mobile & Tablet Touch Swipe (手機與平板左右滑動手勢翻頁) ---------------- */
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchStartTime = 0;
-
-    window.addEventListener('touchstart', e => {
-      if (e.touches.length === 1) {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-        touchStartTime = performance.now();
-      }
-    }, { passive: true });
-
-    window.addEventListener('touchend', e => {
-      if (e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      const dt = performance.now() - touchStartTime;
-
-      // 當單頁已處於雙擊放大檢視時，不觸發換頁手勢
-      if (singlePageSheet && singlePageSheet.classList.contains('is-zoomed')) return;
-
-      // 明確的橫向滑動判定 (距離大於 36px，耗時小於 480ms，且橫向位移大於縱向位移 1.25 倍)
-      if (dt < 480 && Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-        if (dx < 0) {
-          goNext(); // 向左滑動 -> 下一頁
-        } else {
-          goPrev(); // 向右滑動 -> 上一頁
-        }
-      }
-    }, { passive: true });
 
     // Drawer 快速搜尋商品/案號過濾
     const drawerSearchInput = document.getElementById('drawerSearchInput');

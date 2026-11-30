@@ -959,6 +959,10 @@
       -webkit-user-drag: none;
     }
 
+    .single-page-img.is-loading {
+      visibility: hidden;
+    }
+
     /* Single Mode Floating Zoom Controller (支援至 5x 500%) */
     .single-zoom-pill {
       position: fixed;
@@ -3526,10 +3530,12 @@
     const sb3d = document.getElementById('sb3d');
     const sbTilt = document.getElementById('sbTilt');
     const book = document.getElementById('sbBook');
+    const singleFitWidth = 1020;
+    const compactPageWidth = 1440;
     let currentViewMode = 'dm'; // 'dm' | 'single'
     let isSingleMode = false;
     let singlePageIdx = 1; // 1 to 57
-    let singleWidth = window.innerWidth <= 768 ? Math.min(window.innerWidth - 12, 420) : 1020;
+    let singleWidth = window.innerWidth <= 768 ? Math.min(window.innerWidth - 12, 420) : singleFitWidth;
     let idx = 0; // mapped spread index (0 to 28) for categories and meta
 
 /* ---------------- Single Page Mode (高清巨幅閱讀重構，支援至 5x / 500%) ---------------- */
@@ -3542,15 +3548,26 @@
     const singlePageImg = document.getElementById('singlePageImg');
     const singlePageSheet = document.getElementById('singlePageSheet');
 
+    function finishSinglePageImageLoad() {
+      if (singlePageImg.complete) singlePageImg.classList.remove('is-loading');
+    }
+    singlePageImg.addEventListener('load', finishSinglePageImageLoad);
+    singlePageImg.addEventListener('error', finishSinglePageImageLoad);
+
     function updateSinglePageImage() {
       if (!isSingleMode) return;
       singlePageImg.alt = CATALOG_PAGES_INDEX[singlePageIdx - 1].title;
-      const highResolution = singleWidth > 1440 || singlePageSheet.classList.contains('is-zoomed');
+      const desktopZoomNeedsOriginal =
+        singleWidth > singleFitWidth && singleWidth * window.devicePixelRatio > compactPageWidth;
+      const highResolution = desktopZoomNeedsOriginal || singlePageSheet.classList.contains('is-zoomed');
       const directory = highResolution ? 'pages' : 'pages/compact';
       const suffix = highResolution ? '11512' : '11512.3';
       const pageFile = `page_${String(singlePageIdx).padStart(2, '0')}.webp`;
       const source = `${directory}/${pageFile}?v=${suffix}`;
-      if (singlePageImg.getAttribute('src') !== source) singlePageImg.src = source;
+      const previousSource = singlePageImg.getAttribute('src');
+      if (previousSource === source) return;
+      if (!previousSource?.includes(`/${pageFile}?`)) singlePageImg.classList.add('is-loading');
+      singlePageImg.src = source;
     }
 
     function applySingleWidth(w, modeLabel) {
@@ -3559,7 +3576,7 @@
       singlePageSheet.style.setProperty('--single-w', singleWidth + 'px');
       const pct = Math.round((singleWidth / 980) * 100);
       zoomPercent.textContent = modeLabel || `${pct}% (${singleWidth}px)`;
-      btnFitWidth.classList.toggle('active', singleWidth === 1020);
+      btnFitWidth.classList.toggle('active', singleWidth === singleFitWidth);
       btnZoomHuge.classList.toggle('active', singleWidth === 2450);
       btnZoomMax.classList.toggle('active', singleWidth >= 4800);
       btnFitPage.classList.toggle('active', modeLabel === '整頁');
@@ -3583,7 +3600,7 @@
     document.getElementById('btnZoomOut').onclick = () => {
       applySingleWidth(singleWidth - 160);
     };
-    btnFitWidth.onclick = () => applySingleWidth(1020, '104% (1020px)');
+    btnFitWidth.onclick = () => applySingleWidth(singleFitWidth);
     btnZoomHuge.onclick = () => applySingleWidth(2450, '250% (2450px)');
     btnZoomMax.onclick = () => applySingleWidth(4900, '500% (5x 極限)');
     btnFitPage.onclick = () => {
@@ -3677,7 +3694,7 @@
     /* ---------------- 單頁模式滑鼠左鍵按住拖曳觀看 (Pan & Drag to View) ---------------- */
         /* 單頁模式：左鍵每按一下 放大一級 (104% -> 153% -> 214% -> 286% -> 388% -> 循環回 104%) */
     const SINGLE_ZOOM_LEVELS = [
-      { width: 1020, label: '104% (1020px)' },
+      { width: singleFitWidth, label: `104% (${singleFitWidth}px)` },
       { width: 1500, label: '153% (1500px)' },
       { width: 2100, label: '214% (2100px)' },
       { width: 2800, label: '286% (2800px)' },

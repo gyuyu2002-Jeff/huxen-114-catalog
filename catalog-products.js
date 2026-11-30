@@ -2620,7 +2620,8 @@ const PRODUCT_CATALOG = {
       "LP5-114034 (租賃-基本張數型) 第 1 組 項次 17、18",
       "LP5-114034 (租賃-基本月租型) 第 2 組 項次 3、4"
     ],
-    "samplePage": 7
+    "samplePage": 7,
+    "origin": "泰國"
   },
   "RICOH IM C2010": {
     "name": "RICOH IM C2010",
@@ -2655,7 +2656,8 @@ const PRODUCT_CATALOG = {
       "LP5-114034 (租賃-基本張數型) 第 1 組 項次 17、18",
       "LP5-114034 (租賃-基本月租型) 第 2 組 項次 3、4"
     ],
-    "samplePage": 7
+    "samplePage": 7,
+    "origin": "泰國"
   },
   "RICOH IM C3010": {
     "name": "RICOH IM C3010 / C3010EX",
@@ -2690,7 +2692,8 @@ const PRODUCT_CATALOG = {
       "LP5-114034 (租賃-基本張數型) 第 1 組 項次 19~22",
       "LP5-114034 (租賃-基本月租型) 第 2 組 項次 5~8"
     ],
-    "samplePage": 7
+    "samplePage": 7,
+    "origin": "泰國"
   },
   "RICOH IM C3510": {
     "name": "RICOH IM C3510 / C3510EX",
@@ -2725,7 +2728,8 @@ const PRODUCT_CATALOG = {
       "LP5-114034 (租賃-基本張數型) 第 1 組 項次 19~22",
       "LP5-114034 (租賃-基本月租型) 第 2 組 項次 5~8"
     ],
-    "samplePage": 7
+    "samplePage": 7,
+    "origin": "泰國"
   },
   "RICOH IM C4510": {
     "name": "RICOH IM C4510",
@@ -2760,7 +2764,8 @@ const PRODUCT_CATALOG = {
       "LP5-114034 (租賃-基本張數型) 第 1 組 項次 23、24",
       "LP5-114034 (租賃-基本月租型) 第 2 組 項次 9、10"
     ],
-    "samplePage": 7
+    "samplePage": 7,
+    "origin": "泰國"
   },
   "RICOH IM C6010": {
     "name": "RICOH IM C6010",
@@ -2795,7 +2800,8 @@ const PRODUCT_CATALOG = {
       "LP5-114034 (租賃-基本張數型) 第 1 組 項次 25、26",
       "LP5-114034 (租賃-基本月租型) 第 2 組 項次 11、12"
     ],
-    "samplePage": 8
+    "samplePage": 8,
+    "origin": "泰國"
   },
   "RICOH IM 2500": {
     "name": "RICOH IM 2500",
@@ -2830,7 +2836,8 @@ const PRODUCT_CATALOG = {
       "LP5-114034 (租賃-基本張數型) 第 1 組 項次 1、2",
       "LP5-114034 (租賃-基本月租型) 第 2 組 項次 1、2"
     ],
-    "samplePage": 6
+    "samplePage": 6,
+    "origin": "泰國"
   },
   "RICOH IM 3500": {
     "name": "RICOH IM 3500",
@@ -2857,7 +2864,8 @@ const PRODUCT_CATALOG = {
     "contracts": [
       "LP5-114034 (租賃-基本張數型) 第 1 組 項次 3~8"
     ],
-    "samplePage": 6
+    "samplePage": 6,
+    "origin": "泰國"
   },
   "RICOH IM 5000": {
     "name": "RICOH IM 5000",
@@ -2884,7 +2892,8 @@ const PRODUCT_CATALOG = {
     "contracts": [
       "LP5-114034 (租賃-基本張數型) 第 1 組 項次 11~14"
     ],
-    "samplePage": 6
+    "samplePage": 6,
+    "origin": "泰國"
   },
   "RICOH IM 6000": {
     "name": "RICOH IM 6000",
@@ -2911,7 +2920,8 @@ const PRODUCT_CATALOG = {
     "contracts": [
       "LP5-114034 (租賃-基本張數型) 第 1 組 項次 15、16"
     ],
-    "samplePage": 6
+    "samplePage": 6,
+    "origin": "泰國"
   },
   "RICOH IM 7000": {
     "name": "RICOH IM 7000",
@@ -2936,7 +2946,8 @@ const PRODUCT_CATALOG = {
     "contracts": [
       "LP5-114034 (租賃-基本張數型) 第 1 組 項次 15、16"
     ],
-    "samplePage": 6
+    "samplePage": 6,
+    "origin": "日本"
   },
   "Epson AM-C4000": {
     "name": "Epson WorkForce Enterprise AM-C4000",
@@ -2971,7 +2982,8 @@ const PRODUCT_CATALOG = {
       "LP5-114034 (租賃-基本張數型) 第 3 組 項次 3、4",
       "LP5-114034 (租賃-基本月租型) 第 4 組 項次 3、4"
     ],
-    "samplePage": 10
+    "samplePage": 10,
+    "origin": "印尼"
   },
   "Epson AM-C5000": {
     "name": "Epson WorkForce Enterprise AM-C5000",
@@ -3006,7 +3018,8 @@ const PRODUCT_CATALOG = {
       "LP5-114034 (租賃-基本張數型) 第 3 組 項次 5、6",
       "LP5-114034 (租賃-基本月租型) 第 4 組 項次 5、6"
     ],
-    "samplePage": 10
+    "samplePage": 10,
+    "origin": "印尼"
   },
   "Epson EM-C8100": {
     "name": "Epson WorkForce Pro EM-C8100 / EM-C8101",
@@ -3039,7 +3052,8 @@ const PRODUCT_CATALOG = {
       "LP5-114034 (租賃-基本張數型) 第 3 組 項次 1、2",
       "LP5-114034 (租賃-基本月租型) 第 4 組 項次 1、2"
     ],
-    "samplePage": 9
+    "samplePage": 9,
+    "origin": "印尼"
   }
 };
 
